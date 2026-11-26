@@ -91,16 +91,16 @@
   <header class="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
 
-      <!-- Logo BM Bruno Melli Futsal (Proporção travada 1:1) -->
+      <!-- Logo BM Bruno Melli Futsal -->
       <a href="#inicio" class="shrink-0 flex items-center gap-3 group bg-black/85 backdrop-blur-xl p-1.5 sm:pr-4 rounded-2xl border border-white/10 hover:border-brand-yellow/40 transition">
         <div class="w-12 h-12 sm:w-14 sm:h-14 aspect-square shrink-0 rounded-xl bg-black overflow-hidden flex items-center justify-center">
           <img
-            src="images/logo.png"
+            src="images/BM_Futsal.png"
             alt="Logo Bruno Melli Futsal"
-            class="w-full h-full object-contain scale-[1.35]"
+            class="w-full h-full object-contain scale-[1.3]"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
           />
-          <!-- SVG Fiel de Reserva caso images/logo.png não seja encontrada -->
+          <!-- SVG Fiel de Reserva -->
           <svg class="hidden w-full h-full p-1" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="120" height="120" fill="#000000"/>
             <path d="M12 24H54V37L46 44L54 51V66H12V24ZM24 35V55L36 45L24 35Z" fill="#FFFFFF"/>
@@ -209,12 +209,12 @@
 
         <!-- Coluna Capa do E-book -->
         <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-[360px]">
+          <div class="relative w-full max-w-[380px]">
             <div class="absolute -inset-6 bg-brand-yellow/15 blur-3xl rounded-full pointer-events-none"></div>
 
-            <div class="ebook-mockup relative rounded-2xl overflow-hidden border border-white/15 bg-black aspect-[4/5] flex items-center justify-center">
+            <div class="ebook-mockup relative rounded-2xl overflow-hidden border border-white/15 bg-black aspect-square flex items-center justify-center">
               <img
-                src="images/capa-vol1.png"
+                src="images/Ebook1_Capa.png"
                 alt="Capa E-book Futsal na Prática Volume 01"
                 class="w-full h-full object-cover"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -302,12 +302,12 @@
               <div onclick="openZoomModal()" class="cursor-zoom-in rounded-xl overflow-hidden border border-white/10 bg-[#1A1A1A] aspect-[16/11] flex items-center justify-center relative group">
                 <img
                   id="previewBlockImg"
-                  src="images/bloco-1.png"
+                  src="images/Bloco1.png"
                   alt="Exemplo de atividade do Bloco 1"
                   class="w-full h-full object-contain"
                   onerror="showBlockFallback()"
                 />
-                <!-- Fallback caso a imagem ainda não esteja na pasta images/ -->
+                <!-- Fallback caso a imagem não carregue -->
                 <div id="previewBlockFallback" class="hidden w-full h-full p-6 flex-col justify-between text-left bg-[#18181B]">
                   <div class="flex items-start justify-between gap-4">
                     <div>
@@ -320,7 +320,7 @@
                     <strong class="text-brand-yellow block mb-1 uppercase">Dinâmica da Atividade</strong>
                     <span id="fbDesc"></span>
                   </div>
-                  <p class="text-[11px] text-zinc-500">Adicione o arquivo <code class="text-zinc-300" id="fbFilename">images/bloco-1.png</code> no GitHub para exibir o print oficial aqui.</p>
+                  <p class="text-[11px] text-zinc-500">Verifique se a pasta no GitHub se chama <code class="text-zinc-300">images</code> e contém <code class="text-zinc-300" id="fbFilename">images/Bloco1.png</code>.</p>
                 </div>
               </div>
 
@@ -359,16 +359,16 @@
           <div class="lg:col-span-5 space-y-4">
             <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black aspect-[3/4] max-w-[380px] mx-auto w-full shadow-2xl">
               <img
-                src="images/foto-bruno.jpg"
+                src="images/fotobruno.jpeg"
                 alt="Bruno Melli Neto - Treinador de Futsal"
                 class="w-full h-full object-cover object-top"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
-              <!-- Fallback caso foto-bruno.jpg ainda não tenha sido enviada -->
+              <!-- Fallback -->
               <div class="hidden w-full h-full bg-zinc-950 p-8 flex-col items-center justify-center text-center">
                 <span class="font-display text-xl font-bold text-white">Bruno Melli Neto</span>
                 <span class="text-xs text-brand-yellow mt-1">Treinador de Futsal</span>
-                <p class="text-[11px] text-zinc-500 mt-4">Suba sua foto como <code class="text-zinc-300">images/foto-bruno.jpg</code> no GitHub.</p>
+                <p class="text-[11px] text-zinc-500 mt-4">Verifique se <code class="text-zinc-300">images/fotobruno.jpeg</code> está na pasta <code class="text-zinc-300">images</code>.</p>
               </div>
             </div>
 
@@ -517,7 +517,7 @@
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
       <div class="flex items-center gap-3">
         <div class="w-12 h-12 aspect-square shrink-0 rounded-xl bg-black border border-white/10 overflow-hidden flex items-center justify-center">
-          <img src="images/logo.png" alt="BM Logo" class="w-full h-full object-contain scale-[1.35]" onerror="this.parentElement.style.display='none'" />
+          <img src="images/BM_Futsal.png" alt="BM Logo" class="w-full h-full object-contain scale-[1.3]" onerror="this.parentElement.style.display='none'" />
         </div>
         <div>
           <span class="font-display font-bold text-white block">BRUNO MELLI FUTSAL</span>
@@ -555,7 +555,7 @@
   <div id="zoomModal" onclick="closeZoomModal()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out">
     <div class="max-w-5xl w-full relative" onclick="event.stopPropagation()">
       <button onclick="closeZoomModal()" class="absolute -top-10 right-0 text-white hover:text-brand-yellow font-bold text-sm">Fechar ✕</button>
-      <img id="zoomImg" src="images/bloco-1.png" alt="Visualização ampliada" class="w-full max-h-[85vh] object-contain rounded-xl border border-white/15 bg-[#18181B]" />
+      <img id="zoomImg" src="images/Bloco1.png" alt="Visualização ampliada" class="w-full max-h-[85vh] object-contain rounded-xl border border-white/15 bg-[#18181B]" />
     </div>
   </div>
 
@@ -585,7 +585,7 @@
         exemploTitulo: "ATIVIDADE 1 — Finalização com Oposição",
         exemploParams: "2 jogadores em quadra e 4 no apoio | 1 bloco de 50'' cada | 20x20m | Finalização com oposição",
         exemploDesc: "1 atacante, 1 defensor e 4 apoios. O atacante busca o desmarque e escolhe de qual apoio receber para finalizar.",
-        img: "images/bloco-1.png"
+        img: "images/Bloco1.png"
       },
       {
         id: 2,
@@ -595,7 +595,7 @@
         exemploTitulo: "ATIVIDADE 7 — 2x2 + Saída de Pressão 4x4",
         exemploParams: "2 quartetos | 3 blocos de 5' | 40x20m | Tomada de decisão",
         exemploDesc: "Ao sinal do treinador, quem tem a posse decide qual meta atacar no 2x2 e, na sequência, a reposição rápida inicia o 4x4.",
-        img: "images/bloco-2.png"
+        img: "images/Bloco2.png"
       },
       {
         id: 3,
@@ -605,7 +605,7 @@
         exemploTitulo: "ATIVIDADE 10 — Transição 2x1",
         exemploParams: "2 equipes de 5 | 3 blocos de 3' | 28x20m | Transições 2x1",
         exemploDesc: "Jogo contínuo sem pausas com limite de passes para finalizar no 2x1 e imediata recomposição defensiva.",
-        img: "images/bloco-3.png"
+        img: "images/Bloco3.png"
       },
       {
         id: 4,
@@ -615,7 +615,7 @@
         exemploTitulo: "ATIVIDADE 17 — 4x4 - Jogo de Corredores 1",
         exemploParams: "10 jogadores | 3 blocos de 6' | 34x20m | Comportamentos - Aproximação",
         exemploDesc: "Quadra dividida em 4 corredores com passes permitidos apenas para corredores adjacentes, estimulando aproximação e cobertura.",
-        img: "images/bloco-4.png"
+        img: "images/Bloco4.png"
       }
     ];
 
