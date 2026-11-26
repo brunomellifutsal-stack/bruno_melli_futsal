@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruno Melli Futsal | Futsal na Prática — Volume 01</title>
+  <meta name="description" content="Futsal na Prática Volume 1: 20 atividades para treinadores de futsal por Bruno Melli. Treinos organizados, práticos e aplicáveis em quadra." />
+
+  <!-- Fonte Moderna (estilo Once UI / Geist / Plus Jakarta) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#060608',
+              surface: '#0E0E12',
+              card: '#131318',
+              border: 'rgba(255, 255, 255, 0.09)',
+              yellow: '#FCD116',
+              yellowHover: '#FFE047',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #060608;
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+
+    /* Fundo estilo Once UI / Magic Portfolio (dots + radial glow) */
+    .bg-grid-dots {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .ambient-glow {
+      background: radial-gradient(ellipse 65% 45% at 50% -5%, rgba(252, 209, 22, 0.16), transparent 70%);
+    }
+
+    /* Cartão vidro e bordas sutis */
+    .magic-card {
+      background: linear-gradient(180deg, rgba(22, 22, 28, 0.85) 0%, rgba(12, 12, 15, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .magic-card:hover {
+      border-color: rgba(252, 209, 22, 0.4);
+      box-shadow: 0 12px 40px -15px rgba(252, 209, 22, 0.15);
+    }
+
+    /* Efeito 3D sutil na capa do E-book */
+    .ebook-mockup {
+      box-shadow:
+        -12px 18px 35px rgba(0, 0, 0, 0.85),
+        0 0 45px rgba(252, 209, 22, 0.12);
+      transform: perspective(1000px) rotateY(-8deg) rotateX(2deg);
+      transition: transform 0.4s ease;
+    }
+
+    .ebook-mockup:hover {
+      transform: perspective(1000px) rotateY(-2deg) rotateX(0deg) scale(1.02);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-yellow selection:text-black">
+
+  <!-- Camadas de Fundo -->
+  <div class="fixed inset-0 bg-grid-dots pointer-events-none z-0"></div>
+  <div class="fixed inset-0 ambient-glow pointer-events-none z-0"></div>
+
+  <!-- =========================================================
+       HEADER / BARRA DE NAVEGAÇÃO (ESTILO MAGIC PORTFOLIO)
+  ========================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+
+      <!-- Logo Esquerda -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-black border border-white/10 flex items-center justify-center overflow-hidden p-1 group-hover:border-brand-yellow/50 transition">
+          <!-- Tenta carregar images/logo.png; se não existir, exibe o SVG fiel da marca BM -->
+          <img
+            src="images/logo.png"
+            alt="Logo Bruno Melli Futsal"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg class="hidden w-full h-full" viewBox="0 0 100 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 10H42L32 25L45 35L32 45L42 60H5V10ZM18 22V48L29 35L18 22Z" fill="#FFFFFF"/>
+            <path d="M50 10H60L73 28L86 10H96V60H85V29L73 45L61 29V60H50V10Z" fill="#FCD116"/>
+            <circle cx="46" cy="35" r="7" fill="#060608" stroke="#FFFFFF" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <span class="block font-display font-bold text-sm tracking-wider text-white">BRUNO MELLI</span>
+          <span class="block text-[10px] tracking-[0.28em] text-brand-yellow font-semibold">FUTSAL</span>
+        </div>
+      </a>
+
+      <!-- Pill Navigation Central -->
+      <nav class="hidden md:flex items-center gap-1 px-2 py-1.5 rounded-full bg-black/70 backdrop-blur-xl border border-white/10 shadow-lg">
+        <a href="#inicio" class="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition">Início</a>
+        <a href="#conteudo" class="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition">O E-book</a>
+        <a href="#atividades" class="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition">20 Atividades</a>
+        <a href="#materiais" class="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition">Materiais</a>
+        <a href="#sobre" class="px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition">Sobre</a>
+      </nav>
+
+      <!-- CTA Direita -->
+      <div class="flex items-center gap-2">
+        <a href="#comprar" class="px-4 py-2 rounded-full bg-brand-yellow hover:bg-brand-yellowHover text-black text-xs font-bold tracking-wide transition shadow-lg shadow-brand-yellow/10">
+          Garantir Vol. 01
+        </a>
+        <!-- Botão Menu Mobile -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-full bg-white/5 border border-white/10 text-white" aria-label="Abrir menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden mt-3 max-w-6xl mx-auto p-4 rounded-2xl bg-brand-surface/95 backdrop-blur-xl border border-white/10 flex flex-col gap-2">
+      <a href="#inicio" class="mobile-link px-4 py-2 rounded-xl text-sm text-zinc-200 hover:bg-white/5">Início</a>
+      <a href="#conteudo" class="mobile-link px-4 py-2 rounded-xl text-sm text-zinc-200 hover:bg-white/5">O E-book</a>
+      <a href="#atividades" class="mobile-link px-4 py-2 rounded-xl text-sm text-zinc-200 hover:bg-white/5">Prévia das 20 Atividades</a>
+      <a href="#materiais" class="mobile-link px-4 py-2 rounded-xl text-sm text-zinc-200 hover:bg-white/5">Biblioteca de Materiais</a>
+      <a href="#sobre" class="mobile-link px-4 py-2 rounded-xl text-sm text-zinc-200 hover:bg-white/5">Sobre Bruno Melli</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section id="inicio" class="pt-32 pb-20 md:pt-40 md:pb-28 px-4">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Coluna Texto -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-yellow/10 border border-brand-yellow/30 text-brand-yellow text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>
+            LANÇAMENTO OFICIAL • MATERIAL DIGITAL EM PDF
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+            FUTSAL NA PRÁTICA
+            <span class="block text-brand-yellow mt-1">VOLUME 01</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-zinc-300 font-medium">
+            20 atividades estruturadas para treinadores de futsal transformarem seus treinos com organização, intensidade e clareza tática.
+          </p>
+
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
+            Chega de perder horas planejando sessões do zero ou improvisando na beira da quadra. Tenha em mãos um guia direto ao ponto, elaborado por <strong class="text-white">Bruno Melli</strong>, pronto para aplicar já no seu próximo treino.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#comprar" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-brand-yellow hover:bg-brand-yellowHover text-black font-bold text-sm sm:text-base transition shadow-xl shadow-brand-yellow/15">
+              QUERO GARANTIR O VOLUME 01
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#atividades" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm sm:text-base transition">
+              Ver prévia das atividades
+            </a>
+          </div>
+
+          <!-- Métricas rápidas -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+            <div>
+              <span class="block font-display text-2xl font-bold text-white">20</span>
+              <span class="text-xs text-zinc-400">Atividades práticas</span>
+            </div>
+            <div>
+              <span class="block font-display text-2xl font-bold text-brand-yellow">100%</span>
+              <span class="text-xs text-zinc-400">Aplicável em quadra</span>
+            </div>
+            <div>
+              <span class="block font-display text-2xl font-bold text-white">PDF</span>
+              <span class="text-xs text-zinc-400">Acesso imediato</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Capa do E-book -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[360px]">
+            <!-- Glow atrás da capa -->
+            <div class="absolute -inset-6 bg-brand-yellow/15 blur-3xl rounded-full pointer-events-none"></div>
+
+            <!-- Mockup da Capa -->
+            <div class="ebook-mockup relative rounded-2xl overflow-hidden border border-white/15 bg-black aspect-[4/5] flex items-center justify-center">
+              <!-- Tenta carregar images/capa-vol1.png; se não existir, exibe uma versão fiel da capa em HTML/CSS -->
+              <img
+                src="images/capa-vol1.png"
+                alt="Capa E-book Futsal na Prática Volume 01"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <!-- Fallback Capa Fiel -->
+              <div class="hidden w-full h-full bg-black p-8 flex-col items-center justify-center text-center select-none relative">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(252,209,22,0.08)_0%,transparent_70%)]"></div>
+                <div class="relative z-10 w-full">
+                  <span class="block font-display text-5xl sm:text-6xl font-bold tracking-tight text-brand-yellow leading-none">FUTSAL</span>
+                  <span class="block font-display text-2xl sm:text-3xl font-semibold tracking-[0.14em] text-white mt-1">NA PRÁTICA</span>
+                  <div class="w-full h-[2px] bg-brand-yellow my-5"></div>
+                  <span class="block text-sm font-semibold tracking-[0.35em] text-brand-yellow">- VOLUME 01 -</span>
+                  <div class="w-full h-[2px] bg-brand-yellow my-5"></div>
+                  <p class="text-xs sm:text-sm font-medium tracking-[0.22em] text-white leading-relaxed uppercase">
+                    20 ATIVIDADES PARA<br />TREINADORES DE<br />FUTSAL
+                  </p>
+                </div>
+                <span class="absolute bottom-5 text-[10px] tracking-[0.3em] text-zinc-500 uppercase">Bruno Melli Futsal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         POR QUE ESSE MATERIAL / BENTO GRID
+    ========================================================== -->
+    <section id="conteudo" class="py-20 px-4 border-t border-white/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold tracking-[0.2em] text-brand-yellow uppercase">Metodologia Aplicada</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Feito para o treinador que resolve problemas reais de jogo.
+          </h2>
+          <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+            Cada uma das 20 atividades foi estruturada para facilitar a visualização no celular, tablet ou prancheta antes e durante a sessão de treino.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="magic-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-brand-yellow/10 border border-brand-yellow/25 flex items-center justify-center text-brand-yellow mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Objetivos Claros</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Saiba exatamente qual comportamento técnico ou tático cada atividade desenvolve nos seus atletas.</p>
+          </div>
+
+          <div class="magic-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-brand-yellow/10 border border-brand-yellow/25 flex items-center justify-center text-brand-yellow mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Organização Simples</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Espaço necessário, quantidade de jogadores, materiais e regras explicadas de forma visual e rápida.</p>
+          </div>
+
+          <div class="magic-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-brand-yellow/10 border border-brand-yellow/25 flex items-center justify-center text-brand-yellow mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Variações & Ajustes</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Adapte a complexidade facilmente para categorias de base, escolar, amador ou rendimento.</p>
+          </div>
+
+          <div class="magic-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-brand-yellow/10 border border-brand-yellow/25 flex items-center justify-center text-brand-yellow mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Economia de Tempo</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Monte a semana inteira de treinos em minutos consultando um acervo confiável e direto ao ponto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PRÉVIA DAS 20 ATIVIDADES (COM FILTROS)
+    ========================================================== -->
+    <section id="atividades" class="py-20 px-4 border-t border-white/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold tracking-[0.2em] text-brand-yellow uppercase">Por dentro do Volume 01</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+              Estrutura das 20 Atividades
+            </h2>
+            <p class="text-zinc-400 mt-2 text-sm sm:text-base max-w-xl">
+              Filtre por área do jogo para conhecer os pilares trabalhados ao longo do e-book.
+            </p>
+          </div>
+
+          <!-- Botões de Filtro -->
+          <div id="filterButtons" class="flex flex-wrap gap-2">
+            <button data-filter="todos" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-brand-yellow text-black transition">Todas (20)</button>
+            <button data-filter="ofensivo" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10 transition">Ataque & Finalização</button>
+            <button data-filter="defensivo" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10 transition">Defesa & Marcação</button>
+            <button data-filter="transicao" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10 transition">Transições & Jogos</button>
+          </div>
+        </div>
+
+        <!-- Grid Renderizado via JS -->
+        <div id="activitiesGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BIBLIOTECA DE MATERIAIS (PRONTO PARA NOVOS VOLUMES)
+    ========================================================== -->
+    <section id="materiais" class="py-20 px-4 border-t border-white/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold tracking-[0.2em] text-brand-yellow uppercase">Acervo Bruno Melli</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Coleção Futsal na Prática & Próximos Lançamentos
+          </h2>
+          <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+            Este espaço reúne todos os materiais oficiais desenvolvidos por Bruno Melli. Novos volumes e guias específicos serão adicionados continuamente.
+          </p>
+        </div>
+
+        <!-- Grid Renderizado via JS (const MATERIAIS) -->
+        <div id="materialsGrid" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SOBRE BRUNO MELLI
+    ========================================================== -->
+    <section id="sobre" class="py-20 px-4 border-t border-white/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="magic-card rounded-3xl p-8 md:p-12 grid md:grid-cols-12 gap-10 items-center">
+
+          <!-- Logo / Identidade -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-black rounded-2xl border border-white/10 p-8 aspect-square max-w-[340px] mx-auto w-full">
+            <img
+              src="images/logo.png"
+              alt="Bruno Melli Futsal"
+              class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden flex-col items-center justify-center text-center w-full">
+              <svg class="w-44 h-32 mb-4" viewBox="0 0 100 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 10H42L32 25L45 35L32 45L42 60H5V10ZM18 22V48L29 35L18 22Z" fill="#FFFFFF"/>
+                <path d="M50 10H60L73 28L86 10H96V60H85V29L73 45L61 29V60H50V10Z" fill="#FCD116"/>
+                <circle cx="46" cy="35" r="7" fill="#060608" stroke="#FFFFFF" stroke-width="1.5"/>
+              </svg>
+              <span class="font-display font-bold text-xl tracking-[0.2em] text-white">BRUNO MELLI</span>
+              <div class="w-48 h-[1px] bg-gradient-to-r from-zinc-500 via-zinc-500 to-brand-yellow my-2"></div>
+              <span class="text-sm tracking-[0.45em] text-brand-yellow font-medium">FUTSAL</span>
+            </div>
+          </div>
+
+          <!-- Biografia -->
+          <div class="md:col-span-7 space-y-5">
+            <span class="text-xs font-bold tracking-[0.2em] text-brand-yellow uppercase">Sobre o Autor</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Bruno Melli</h2>
+            <p class="text-zinc-300 leading-relaxed">
+              Treinador de futsal apaixonado pelo desenvolvimento de atletas e pela organização metodológica do treinamento em quadra.
+            </p>
+            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+              A série <strong class="text-white">Futsal na Prática</strong> nasceu da necessidade real de compartilhar com outros treinadores, professores e estudantes de Educação Física um repertório de atividades objetivas, testadas no dia a dia e que geram evolução rápida na tomada de decisão dentro de quadra.
+            </p>
+
+            <!-- Links Sociais (Edite com seus links reais) -->
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="https://instagram.com/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition">
+                Instagram
+              </a>
+              <a href="https://youtube.com/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition">
+                YouTube
+              </a>
+              <a href="#comprar" class="px-4 py-2 rounded-xl bg-brand-yellow/10 hover:bg-brand-yellow/20 border border-brand-yellow/30 text-xs font-semibold text-brand-yellow transition">
+                Falar com Bruno
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         OFERTA / CHECKOUT VOLUME 01
+    ========================================================== -->
+    <section id="comprar" class="py-20 px-4 border-t border-white/5">
+      <div class="max-w-4xl mx-auto">
+        <div class="relative rounded-3xl p-8 sm:p-12 bg-gradient-to-b from-[#17171E] to-[#0A0A0D] border border-brand-yellow/40 shadow-2xl shadow-brand-yellow/10 overflow-hidden">
+
+          <div class="text-center max-w-2xl mx-auto space-y-4">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-brand-yellow text-black text-xs font-bold tracking-wider uppercase">
+              Acesso Imediato • Download Digital
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+              Futsal na Prática — Volume 01
+            </h2>
+            <p class="text-zinc-400 text-sm sm:text-base">
+              20 Atividades para Treinadores de Futsal • Material completo em PDF para acessar no celular, tablet ou imprimir.
+            </p>
+          </div>
+
+          <!-- Lista de Benefícios -->
+          <div class="grid sm:grid-cols-2 gap-3 my-8 max-w-2xl mx-auto text-sm text-zinc-200">
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+              <span class="text-brand-yellow font-bold">✓</span> 20 atividades detalhadas passo a passo
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+              <span class="text-brand-yellow font-bold">✓</span> Diagramação limpa para consulta na quadra
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+              <span class="text-brand-yellow font-bold">✓</span> Entrega instantânea após confirmação
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
+              <span class="text-brand-yellow font-bold">✓</span> Garantia de 7 dias conforme CDC
+            </div>
+          </div>
+
+          <!-- Preço + Botão -->
+          <div class="text-center space-y-5">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-zinc-400 block">Valor de Lançamento</span>
+              <div class="flex items-baseline justify-center gap-2 mt-1">
+                <span class="text-zinc-400 text-lg font-medium">R$</span>
+                <span id="ebookPrice" class="font-display text-5xl sm:text-6xl font-bold text-brand-yellow">47,00</span>
+              </div>
+              <span class="text-xs text-zinc-400 mt-1 block">Pagamento único via Pix ou Cartão • Sem mensalidades</span>
+            </div>
+
+            <button
+              onclick="openCheckoutModal()"
+              class="w-full sm:w-auto px-10 py-4 rounded-xl bg-brand-yellow hover:bg-brand-yellowHover text-black font-bold text-base tracking-wide transition shadow-xl shadow-brand-yellow/20"
+            >
+              COMPRAR E-BOOK AGORA
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FAQ (PERGUNTAS FREQUENTES)
+    ========================================================== -->
+    <section class="py-16 px-4 border-t border-white/5">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white text-center mb-8">Dúvidas Frequentes</h2>
+        <div id="faqList" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="relative z-10 border-t border-white/10 py-10 px-4 bg-black/50">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white">BRUNO MELLI</span>
+        <span class="text-brand-yellow">•</span>
+        <span>FUTSAL NA PRÁTICA</span>
+      </div>
+      <p>© <span id="year"></span> Bruno Melli Futsal. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL DE COMPRA / LISTA DE ESPERA
+  ========================================================== -->
+  <div id="actionModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="magic-card max-w-md w-full rounded-2xl p-6 sm:p-8 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white" aria-label="Fechar">✕</button>
+      <span id="modalBadge" class="text-[11px] font-bold tracking-widest text-brand-yellow uppercase">Checkout Seguro</span>
+      <h3 id="modalTitle" class="font-display text-2xl font-bold text-white mt-2">Futsal na Prática — Volume 01</h3>
+      <p id="modalDesc" class="text-sm text-zinc-400 mt-2 leading-relaxed"></p>
+
+      <div class="mt-6 space-y-3">
+        <a id="modalPrimaryLink" href="#" target="_blank" rel="noopener" class="block w-full text-center py-3.5 rounded-xl bg-brand-yellow hover:bg-brand-yellowHover text-black font-bold text-sm transition">
+          Ir para o Pagamento
+        </a>
+        <button onclick="closeModal()" class="block w-full text-center py-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-semibold transition">
+          Voltar para a página
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONFIGURAÇÃO CENTRALIZADA DE CONTEÚDO (EDITE AQUI!)
+  ========================================================== -->
+  <script>
+    /**
+     * CONFIGURAÇÕES PRINCIPAIS DO SITE
+     * Altere apenas os links e valores abaixo para atualizar todo o site.
+     */
+    const CONFIG = {
+      checkoutUrl: "https://pay.kiwify.com.br/SEU-LINK-AQUI", // Cole aqui seu link da Kiwify, Hotmart, Eduzz, Mercado Pago ou WhatsApp
+      whatsappUrl: "https://wa.me/5500000000000?text=Ol%C3%A1%20Bruno!%20Quero%20adquirir%20o%20e-book%20Futsal%20na%20Pr%C3%A1tica%20Vol.%2001.",
+      precoVol1: "47,00"
+    };
+
+    /**
+     * LISTA DE MATERIAIS (Para adicionar o Volume 02, basta adicionar um novo item aqui!)
+     */
+    const MATERIAIS = [
+      {
+        badge: "DISPONÍVEL AGORA",
+        status: "ativo",
+        titulo: "Futsal na Prática — Volume 01",
+        subtitulo: "20 Atividades para Treinadores de Futsal",
+        descricao: "Material completo em PDF com 20 atividades organizadas por objetivo, espaço, regras e variações práticas.",
+        preco: `R$ ${CONFIG.precoVol1}`,
+        cta: "Garantir Volume 01"
+      },
+      {
+        badge: "EM BREVE",
+        status: "breve",
+        titulo: "Futsal na Prática — Volume 02",
+        subtitulo: "Nova seleção de atividades & situações de jogo",
+        descricao: "Continuação da série com novos exercícios focados em bolas paradas, goleiro-linha e jogos reduzidos.",
+        preco: "Lista VIP",
+        cta: "Avisar no Lançamento"
+      },
+      {
+        badge: "PRÓXIMO PROJETO",
+        status: "breve",
+        titulo: "Planilhas & Guias Táticos",
+        subtitulo: "Organização de microciclos e temporada",
+        descricao: "Ferramentas digitais complementares para controle de treinos, avaliações e planejamento anual.",
+        preco: "Em produção",
+        cta: "Entrar na Lista"
+      }
+    ];
+
+    /**
+     * PRÉVIA DAS 20 ATIVIDADES (Edite os títulos conforme o conteúdo exato do seu PDF)
+     */
+    const ATIVIDADES = [
+      { num: "01", cat: "ofensivo", titulo: "Rondo Posicional 4x2 com Saída de Pressão", foco: "Passe & Apoio" },
+      { num: "02", cat: "ofensivo", titulo: "Finalização após Passe em Profundidade (Pivô)", foco: "Ataque Posicional" },
+      { num: "03", cat: "defensivo", titulo: "Cobertura e Troca de Marcação em Quadrante", foco: "Defesa Individual" },
+      { num: "04", cat: "transicao", titulo: "Transição Rápida 2x1 / 3x2 em Onda Contínua", foco: "Contra-Ataque" },
+      { num: "05", cat: "ofensivo", titulo: "Infiltração na Diagonal e Passe de Volta", foco: "Quebra de Linha" },
+      { num: "06", cat: "defensivo", titulo: "Pressão Coordenada na Saída de Bola", foco: "Marcação Alta" },
+      { num: "07", cat: "transicao", titulo: "Jogo Reduzido 3x3 com Apoios nas Alas", foco: "Tomada de Decisão" },
+      { num: "08", cat: "ofensivo", titulo: "Ataque 4x0 com Movimentação em 8 / Rodízio", foco: "Dinâmica Ofensiva" },
+      { num: "09", cat: "defensivo", titulo: "Recomposição Defensiva em Inferioridade", foco: "Transição Defensiva" },
+      { num: "10", cat: "transicao", titulo: "Duelo 1x1 + Finalização sob Pressão", foco: "Drible & Contenção" },
+      { num: "11", cat: "ofensivo", titulo: "Construção 3-1 com Fixação no Pivô", foco: "Sistema 3-1" },
+      { num: "12", cat: "defensivo", titulo: "Defesa Zona 2-2 com Fechamento de Meio", foco: "Compactação" },
+      { num: "13", cat: "transicao", titulo: "Jogo Temático: Pontuação Dobrada em Recuperação", foco: "Intensidade" },
+      { num: "14", cat: "ofensivo", titulo: "Combinação Ala-Pivô com Bloqueio", foco: "Bola Rolando" },
+      { num: "15", cat: "defensivo", titulo: "Marcação de Bolas Paradas (Escanteio/Falta)", foco: "Organização" },
+      { num: "16", cat: "transicao", titulo: "4x4 com Zonas de Transição Cronometrada", foco: "Velocidade de Jogo" },
+      { num: "17", cat: "ofensivo", titulo: "Superioridade Numérica 4x3 em Meia Quadra", foco: "Vantagem Espacial" },
+      { num: "18", cat: "defensivo", titulo: "Defesa em Inferioridade 3x4 (Simulação)", foco: "Resistência Tática" },
+      { num: "19", cat: "transicao", titulo: "Saída de Pressão com Participação do Goleiro", foco: "Construção" },
+      { num: "20", cat: "ofensivo", titulo: "Jogo Condicionado Final: Integração Completa", foco: "Modelo de Jogo" }
+    ];
+
+    const FAQS = [
+      {
+        q: "Como recebo o e-book após a compra?",
+        a: "Assim que o pagamento for confirmado, você recebe automaticamente o link de download do arquivo em PDF diretamente no seu e-mail."
+      },
+      {
+        q: "Para quais categorias as atividades funcionam?",
+        a: "As atividades foram pensadas com linguagem prática e permitem adaptações fáceis para categorias de base (Sub-11 ao Sub-20), escolar, amador e equipes adultas."
+      },
+      {
+        q: "Posso acessar pelo celular na quadra?",
+        a: "Sim! O arquivo em PDF pode ser aberto no celular, tablet, computador ou impresso para levar na sua prancheta."
+      },
+      {
+        q: "Quando serão lançados os próximos volumes?",
+        a: "Novos volumes e materiais complementares da série Bruno Melli Futsal já estão em produção e ficarão disponíveis na seção Biblioteca de Materiais deste site."
+      }
+    ];
+
+    // =========================================================
+    // RENDERIZAÇÃO DINÂMICA
+    // =========================================================
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("ebookPrice").textContent = CONFIG.precoVol1;
+
+    function renderActivities(filter = "todos") {
+      const grid = document.getElementById("activitiesGrid");
+      const filtered = filter === "todos" ? ATIVIDADES : ATIVIDADES.filter(a => a.cat === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="magic-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-xs font-bold px-2.5 py-1 rounded-md bg-brand-yellow/10 text-brand-yellow border border-brand-yellow/20">
+              ATIVIDADE ${item.num}
+            </span>
+            <span class="text-[11px] text-zinc-500 font-medium">${item.foco}</span>
+          </div>
+          <h3 class="font-medium text-sm text-zinc-100 leading-snug">${item.titulo}</h3>
+        </div>
+      `).join("");
+    }
+
+    function renderMaterials() {
+      const grid = document.getElementById("materialsGrid");
+      grid.innerHTML = MATERIAIS.map(m => {
+        const isAtivo = m.status === "ativo";
+        return `
+          <div class="magic-card rounded-2xl p-6 flex flex-col justify-between ${isAtivo ? 'border-brand-yellow/40' : 'opacity-85'}">
+            <div>
+              <span class="inline-block text-[10px] font-bold tracking-widest px-2.5 py-1 rounded-full ${isAtivo ? 'bg-brand-yellow text-black' : 'bg-white/10 text-zinc-300'} uppercase">
+                ${m.badge}
+              </span>
+              <h3 class="font-display text-xl font-bold text-white mt-4">${m.titulo}</h3>
+              <p class="text-xs text-brand-yellow font-medium mt-1">${m.subtitulo}</p>
+              <p class="text-sm text-zinc-400 mt-3 leading-relaxed">${m.descricao}</p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between gap-3">
+              <span class="font-display font-bold text-lg text-white">${m.preco}</span>
+              ${
+                isAtivo
+                ? `<button onclick="openCheckoutModal()" class="px-4 py-2 rounded-xl bg-brand-yellow hover:bg-brand-yellowHover text-black text-xs font-bold transition">${m.cta}</button>`
+                : `<button onclick="openWaitlistModal('${m.titulo}')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-semibold transition">${m.cta}</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderFaqs() {
+      const list = document.getElementById("faqList");
+      list.innerHTML = FAQS.map((f, idx) => `
+        <div class="magic-card rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(${idx})" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+            <span class="font-medium text-sm sm:text-base text-white">${f.q}</span>
+            <span id="faqIcon-${idx}" class="text-brand-yellow font-bold text-lg transition-transform">+</span>
+          </button>
+          <div id="faqAns-${idx}" class="hidden px-6 pb-5 text-sm text-zinc-400 leading-relaxed">
+            ${f.a}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleFaq(idx) {
+      const ans = document.getElementById(`faqAns-${idx}`);
+      const icon = document.getElementById(`faqIcon-${idx}`);
+      const isHidden = ans.classList.contains("hidden");
+      ans.classList.toggle("hidden");
+      icon.textContent = isHidden ? "−" : "+";
+    }
+
+    // Filtros
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10 transition";
+        });
+        btn.className = "filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-brand-yellow text-black transition";
+        renderActivities(btn.dataset.filter);
+      });
+    });
+
+    // Menu Mobile
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    document.querySelectorAll(".mobile-link").forEach(l => l.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+    // Modais
+    function openCheckoutModal() {
+      document.getElementById("modalBadge").textContent = "Acesso Imediato • PDF";
+      document.getElementById("modalTitle").textContent = "Futsal na Prática — Volume 01";
+      document.getElementById("modalDesc").textContent = `Você será redirecionado para finalizar a compra segura no valor de R$ ${CONFIG.precoVol1} e receberá o e-book no seu e-mail.`;
+      const link = document.getElementById("modalPrimaryLink");
+      link.href = CONFIG.checkoutUrl;
+      link.textContent = "Continuar para Pagamento Seguro";
+      document.getElementById("actionModal").classList.remove("hidden");
+    }
+
+    function openWaitlistModal(titulo) {
+      document.getElementById("modalBadge").textContent = "Lista VIP de Lançamento";
+      document.getElementById("modalTitle").textContent = titulo;
+      document.getElementById("modalDesc").textContent = "Envie uma mensagem direta para o Bruno Melli para ser avisado em primeira mão assim que este material for liberado.";
+      const link = document.getElementById("modalPrimaryLink");
+      link.href = CONFIG.whatsappUrl;
+      link.textContent = "Avise-me pelo WhatsApp";
+      document.getElementById("actionModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("actionModal").classList.add("hidden");
+    }
+
+    // Inicializar
+    renderActivities();
+    renderMaterials();
+    renderFaqs();
+  </script>
+</body>
+</html>
