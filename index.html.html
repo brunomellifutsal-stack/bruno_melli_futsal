@@ -241,10 +241,12 @@
     </section>
 
     <!-- =========================================================
-         SOBRE O MATERIAL
+         SOBRE O MATERIAL + POR DENTRO DA PLATAFORMA (OPÇÃO 3)
     ========================================================== -->
     <section id="sobre-material" class="py-20 px-4 border-t border-white/5">
-      <div class="max-w-6xl mx-auto">
+      <div class="max-w-6xl mx-auto space-y-12">
+
+        <!-- Bloco Sobre o Material -->
         <div class="magic-card rounded-3xl p-8 sm:p-12 border-brand-yellow/25 relative overflow-hidden">
           <div class="max-w-4xl space-y-5 relative z-10">
             <span class="text-xs font-bold tracking-[0.2em] text-brand-yellow uppercase">Sobre o Material</span>
@@ -261,21 +263,110 @@
             </div>
           </div>
         </div>
+
+        <!-- Vitrine: Veja como é por dentro da plataforma -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold tracking-[0.2em] text-brand-yellow uppercase">Plataforma Exclusiva do Aluno</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                Veja como é por dentro da Área de Membros
+              </h3>
+            </div>
+            <span class="text-xs text-zinc-400">Acesso organizado por módulos com vídeo + ficha completa na mesma tela</span>
+          </div>
+
+          <div class="magic-card rounded-3xl p-3 sm:p-5 border-white/15 overflow-hidden">
+            <!-- Barra estilo navegador -->
+            <div class="flex items-center justify-between px-3 pb-3 mb-3 border-b border-white/10">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+              </div>
+              <span class="text-[11px] text-zinc-500 font-medium">Área de Membros • Bruno Melli Futsal</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-brand-yellow/15 text-brand-yellow font-semibold">Online</span>
+            </div>
+
+            <!-- Tenta mostrar images/Vitrine_Kiwify.png (seu print real da vitrine); caso não exista, mostra a vitrine simulada -->
+            <img
+              id="vitrineImg"
+              src="images/Vitrine_Kiwify.png"
+              alt="Por dentro da Área de Membros Bruno Melli Futsal"
+              class="w-full rounded-xl object-cover cursor-zoom-in"
+              onclick="openZoomImage(this.src)"
+              onerror="this.style.display='none'; document.getElementById('vitrineFallback').style.display='block';"
+            />
+
+            <!-- Vitrine Simulada (exibida automaticamente enquanto Vitrine_Kiwify.png não for enviada) -->
+            <div id="vitrineFallback" class="hidden rounded-2xl bg-[#0A0A0D] border border-white/10 overflow-hidden">
+              <!-- Banner Interno -->
+              <div class="p-6 sm:p-8 bg-gradient-to-r from-black via-[#121217] to-brand-yellow/10 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="text-[10px] font-bold tracking-[0.25em] text-brand-yellow uppercase">Área de Membros Oficial</span>
+                  <h4 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">FUTSAL NA PRÁTICA — VOLUME 01</h4>
+                  <p class="text-xs text-zinc-400 mt-1">4 Blocos Metodológicos • 20 Atividades com Vídeo da Prancheta Tática</p>
+                </div>
+                <span class="self-start sm:self-center px-4 py-2 rounded-lg bg-brand-yellow text-black font-bold text-xs">Acessar Bloco 01 ▶</span>
+              </div>
+
+              <!-- 4 Cards de Módulos estilo Streaming -->
+              <div class="p-5 sm:p-6 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div onclick="selectBlock(0)" class="cursor-pointer rounded-xl bg-gradient-to-b from-[#16161D] to-black border border-white/10 hover:border-brand-yellow/60 p-4 aspect-[3/4] flex flex-col justify-between transition group">
+                  <span class="text-[10px] font-bold tracking-widest text-zinc-400">MÓDULO 01</span>
+                  <div class="text-center my-auto">
+                    <span class="font-display text-4xl sm:text-5xl font-bold text-brand-yellow block group-hover:scale-105 transition">01</span>
+                    <span class="text-xs sm:text-sm font-bold text-white mt-2 block leading-snug">Trabalhos Técnicos Voltados ao Jogo</span>
+                  </div>
+                  <div class="h-0.5 w-full bg-brand-yellow/40"></div>
+                </div>
+
+                <div onclick="selectBlock(1)" class="cursor-pointer rounded-xl bg-gradient-to-b from-[#16161D] to-black border border-white/10 hover:border-brand-yellow/60 p-4 aspect-[3/4] flex flex-col justify-between transition group">
+                  <span class="text-[10px] font-bold tracking-widest text-zinc-400">MÓDULO 02</span>
+                  <div class="text-center my-auto">
+                    <span class="font-display text-4xl sm:text-5xl font-bold text-brand-yellow block group-hover:scale-105 transition">02</span>
+                    <span class="text-xs sm:text-sm font-bold text-white mt-2 block leading-snug">Tomada de Decisão</span>
+                  </div>
+                  <div class="h-0.5 w-full bg-brand-yellow/40"></div>
+                </div>
+
+                <div onclick="selectBlock(2)" class="cursor-pointer rounded-xl bg-gradient-to-b from-[#16161D] to-black border border-white/10 hover:border-brand-yellow/60 p-4 aspect-[3/4] flex flex-col justify-between transition group">
+                  <span class="text-[10px] font-bold tracking-widest text-zinc-400">MÓDULO 03</span>
+                  <div class="text-center my-auto">
+                    <span class="font-display text-4xl sm:text-5xl font-bold text-brand-yellow block group-hover:scale-105 transition">03</span>
+                    <span class="text-xs sm:text-sm font-bold text-white mt-2 block leading-snug">Transições</span>
+                  </div>
+                  <div class="h-0.5 w-full bg-brand-yellow/40"></div>
+                </div>
+
+                <div onclick="selectBlock(3)" class="cursor-pointer rounded-xl bg-gradient-to-b from-[#16161D] to-black border border-white/10 hover:border-brand-yellow/60 p-4 aspect-[3/4] flex flex-col justify-between transition group">
+                  <span class="text-[10px] font-bold tracking-widest text-zinc-400">MÓDULO 04</span>
+                  <div class="text-center my-auto">
+                    <span class="font-display text-4xl sm:text-5xl font-bold text-brand-yellow block group-hover:scale-105 transition">04</span>
+                    <span class="text-xs sm:text-sm font-bold text-white mt-2 block leading-snug">Comportamentos Ofensivos e Defensivos</span>
+                  </div>
+                  <div class="h-0.5 w-full bg-brand-yellow/40"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- =========================================================
-         DIVISÃO EM 4 BLOCOS + EXEMPLOS DO MATERIAL
+         DIVISÃO EM 4 BLOCOS + SIMULAÇÃO FIEL DA AULA (OPÇÃO 3)
     ========================================================== -->
     <section id="blocos" class="py-20 px-4 border-t border-white/5">
       <div class="max-w-6xl mx-auto">
         <div class="max-w-2xl mb-12">
-          <span class="text-xs font-bold tracking-[0.2em] text-brand-yellow uppercase">Organização do Material</span>
+          <span class="text-xs font-bold tracking-[0.2em] text-brand-yellow uppercase">Estrutura das Aulas</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
             Dividido em 4 Blocos Metodológicos
           </h2>
           <p class="text-zinc-400 mt-2 text-sm sm:text-base">
-            Clique em qualquer bloco abaixo para ir direto ao exemplo real da atividade correspondente. Na plataforma do aluno, cada atividade acompanha o vídeo da prancheta tática em movimento.
+            Clique em qualquer bloco abaixo para ver uma prévia fiel de como a aula aparece na plataforma: <strong class="text-white">vídeo da prancheta tática no topo + ficha completa logo abaixo.</strong>
           </p>
         </div>
 
@@ -284,46 +375,97 @@
           <!-- Lista dos 4 Blocos -->
           <div id="blocksList" class="lg:col-span-5 space-y-3"></div>
 
-          <!-- Visualizador de Exemplo do Bloco Selecionado -->
+          <!-- Simulação da Tela de Aula dentro da Kiwify -->
           <div id="previewBlockContainer" class="lg:col-span-7 scroll-mt-24">
-            <div id="previewBlockCard" class="magic-card rounded-2xl p-5 sm:p-6 border-white/15 transition-all duration-300">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div id="previewBlockCard" class="magic-card rounded-2xl overflow-hidden border-white/15 transition-all duration-300">
+
+              <!-- Cabeçalho da Aula Simulada -->
+              <div class="px-5 py-4 bg-black/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span id="previewBlockTag" class="text-[11px] font-bold tracking-widest text-brand-yellow uppercase">Exemplo do Bloco 1</span>
-                  <h3 id="previewBlockTitle" class="font-display font-bold text-lg text-white">Trabalhos Técnicos Voltados ao Jogo</h3>
+                  <span id="previewBlockBreadcrumb" class="text-[11px] font-bold tracking-widest text-brand-yellow uppercase">BLOCO 1 • Trabalhos Técnicos Voltados ao Jogo</span>
+                  <h3 id="previewBlockTitle" class="font-display font-bold text-base sm:text-lg text-white mt-0.5">ATIVIDADE 1 — Finalização com Oposição</h3>
+                  <p id="previewBlockSubtitle" class="text-xs text-zinc-400"></p>
                 </div>
-                <button onclick="openZoomModal()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-200 transition">
-                  Ampliar imagem
-                </button>
+                <span class="px-2.5 py-1 rounded-full bg-brand-yellow/15 border border-brand-yellow/30 text-[10px] font-bold text-brand-yellow uppercase">
+                  Prévia da Aula
+                </span>
               </div>
 
-              <!-- Área da Imagem Exemplo -->
-              <div onclick="openZoomModal()" class="cursor-zoom-in rounded-xl overflow-hidden border border-white/10 bg-[#1A1A1A] aspect-[16/11] flex items-center justify-center relative group">
-                <img
-                  id="previewBlockImg"
-                  src="images/Bloco1.png"
-                  alt="Exemplo de atividade do Bloco 1"
-                  class="w-full h-full object-contain"
-                  onerror="showBlockFallback()"
-                />
-                <!-- Fallback caso a imagem não carregue -->
-                <div id="previewBlockFallback" class="hidden w-full h-full p-6 flex-col justify-between text-left bg-[#18181B]">
-                  <div class="flex items-start justify-between gap-4">
-                    <div>
-                      <span id="fbTag" class="text-xs font-bold text-brand-yellow uppercase">BLOCO 1</span>
-                      <h4 id="fbTitle" class="font-display text-xl sm:text-2xl font-bold text-brand-yellow mt-1">ATIVIDADE EXEMPLO</h4>
-                      <p id="fbParams" class="text-xs text-zinc-300 mt-1"></p>
+              <!-- Player Simulado (Prancheta Tática) -->
+              <div class="bg-black p-3 sm:p-4 border-b border-white/10">
+                <div class="relative rounded-xl overflow-hidden border border-white/15 bg-[#0C1930] aspect-[16/9] flex items-center justify-center">
+                  <!-- Tenta carregar images/Prancheta1.png...4.png se você subir; caso não exista, mostra a quadra vetorial fiel -->
+                  <img
+                    id="playerImg"
+                    src="images/Prancheta1.png"
+                    alt="Prancheta tática"
+                    class="w-full h-full object-contain bg-[#060608]"
+                    onerror="showCourtSvgFallback()"
+                  />
+                  <div id="playerSvgFallback" class="hidden w-full h-full items-center justify-center p-3 sm:p-5 bg-[#0A0A0D]"></div>
+
+                  <!-- Botão Play Overlay indicando vídeo na plataforma -->
+                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/70 border border-brand-yellow/60 flex items-center justify-center shadow-xl backdrop-blur-sm">
+                      <svg class="w-5 h-5 sm:w-6 sm:h-6 text-brand-yellow ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                     </div>
+                    <span class="mt-2 px-3 py-1 rounded-full bg-black/80 border border-white/10 text-[10px] sm:text-[11px] font-medium text-zinc-200 backdrop-blur-sm">
+                      Vídeo da prancheta em movimento dentro da plataforma
+                    </span>
                   </div>
-                  <div class="my-4 p-4 rounded-xl bg-black/50 border border-white/10 text-xs text-zinc-300 leading-relaxed">
-                    <strong class="text-brand-yellow block mb-1 uppercase">Dinâmica da Atividade</strong>
-                    <span id="fbDesc"></span>
+
+                  <!-- Barra de player simulada -->
+                  <div class="absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-black/90 to-transparent flex items-center gap-3 pointer-events-none">
+                    <span class="text-[10px] text-white font-bold">▶</span>
+                    <div class="flex-1 h-1 rounded-full bg-white/20 overflow-hidden">
+                      <div class="w-1/3 h-full bg-brand-yellow rounded-full"></div>
+                    </div>
+                    <span class="text-[10px] text-zinc-400">HD</span>
                   </div>
-                  <p class="text-[11px] text-zinc-500">Verifique se a pasta no GitHub se chama <code class="text-zinc-300">images</code> e contém <code class="text-zinc-300" id="fbFilename">images/Bloco1.png</code>.</p>
                 </div>
               </div>
 
-              <p id="previewBlockCaption" class="text-xs text-zinc-400 mt-3 leading-relaxed"></p>
+              <!-- Ficha Estruturada Abaixo do Vídeo (Exatamente como na Kiwify) -->
+              <div class="p-5 sm:p-6 space-y-5 bg-[#0D0D11]">
+                <!-- Parâmetros -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                  <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                    <span class="block text-[10px] text-zinc-400 uppercase font-semibold">Jogadores</span>
+                    <span id="pillJogadores" class="text-white font-medium mt-0.5 block"></span>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                    <span class="block text-[10px] text-zinc-400 uppercase font-semibold">Duração</span>
+                    <span id="pillDuracao" class="text-white font-medium mt-0.5 block"></span>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                    <span class="block text-[10px] text-zinc-400 uppercase font-semibold">Espaço</span>
+                    <span id="pillEspaco" class="text-white font-medium mt-0.5 block"></span>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white/[0.04] border border-white/10">
+                    <span class="block text-[10px] text-zinc-400 uppercase font-semibold">Foco</span>
+                    <span id="pillFoco" class="text-brand-yellow font-medium mt-0.5 block"></span>
+                  </div>
+                </div>
+
+                <!-- Dinâmica -->
+                <div>
+                  <h4 class="text-xs font-bold tracking-wider text-brand-yellow uppercase mb-1.5">Dinâmica da Atividade</h4>
+                  <p id="lessonDinamica" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
+                </div>
+
+                <!-- 2 Colunas Inferiores -->
+                <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-white/10">
+                  <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                    <h4 id="col1Label" class="text-xs font-bold tracking-wider text-brand-yellow uppercase mb-1.5">Olhar do Treinador</h4>
+                    <div id="col1Body" class="text-xs text-zinc-300 leading-relaxed"></div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                    <h4 id="col2Label" class="text-xs font-bold tracking-wider text-brand-yellow uppercase mb-1.5">Intervenção do Treinador</h4>
+                    <div id="col2Body" class="text-xs text-zinc-300 leading-relaxed"></div>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
 
@@ -363,7 +505,6 @@
                 class="w-full h-full object-cover object-top"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
-              <!-- Fallback -->
               <div class="hidden w-full h-full bg-zinc-950 p-8 flex-col items-center justify-center text-center">
                 <span class="font-display text-xl font-bold text-white">Bruno Melli Neto</span>
                 <span class="text-xs text-brand-yellow mt-1">Treinador de Futsal</span>
@@ -530,12 +671,12 @@
   </footer>
 
   <!-- =========================================================
-       MODAL ZOOM DA IMAGEM DE EXEMPLO
+       MODAL ZOOM DA VITRINE
   ========================================================== -->
   <div id="zoomModal" onclick="closeZoomModal()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out">
     <div class="max-w-5xl w-full relative" onclick="event.stopPropagation()">
       <button onclick="closeZoomModal()" class="absolute -top-10 right-0 text-white hover:text-brand-yellow font-bold text-sm">Fechar ✕</button>
-      <img id="zoomImg" src="images/Bloco1.png" alt="Visualização ampliada" class="w-full max-h-[85vh] object-contain rounded-xl border border-white/15 bg-[#18181B]" />
+      <img id="zoomImg" src="" alt="Visualização ampliada" class="w-full max-h-[85vh] object-contain rounded-xl border border-white/15 bg-[#18181B]" />
     </div>
   </div>
 
@@ -543,9 +684,6 @@
        CONFIGURAÇÃO CENTRALIZADA DE CONTEÚDO
   ========================================================== -->
   <script>
-    /**
-     * CONFIGURAÇÕES PRINCIPAIS
-     */
     const CONFIG = {
       checkoutUrl: "https://pay.kiwify.com.br/yKxj63c",
       instagramUrl: "https://instagram.com/brunomelli.treinador",
@@ -553,7 +691,83 @@
     };
 
     /**
-     * OS 4 BLOCOS DO MATERIAL
+     * QUADRA TÁTICA SVG PARA CADA BLOCO (fallback automático caso não haja Prancheta1.png...4.png)
+     */
+    const COURT_SVGS = [
+      // Bloco 1: Meia quadra 20x20 (1 atacante, 1 defensor, 4 apoios nos cantos)
+      `<svg viewBox="0 0 320 200" class="w-full h-full max-h-[260px]" xmlns="http://www.w3.org/2000/svg">
+        <rect x="35" y="10" width="250" height="180" rx="4" fill="#1E4B85" stroke="#E2E8F0" stroke-width="2.5"/>
+        <path d="M115 10 A45 45 0 0 0 205 10" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <rect x="135" y="4" width="50" height="8" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M105 190 A55 55 0 0 1 215 190" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <rect x="135" y="188" width="50" height="8" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="160" cy="18" r="7" fill="#EAB308" stroke="#000" stroke-width="1.5"/>
+        <circle cx="160" cy="182" r="7" fill="#EAB308" stroke="#000" stroke-width="1.5"/>
+        <circle cx="48" cy="22" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="272" cy="22" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="48" cy="178" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="272" cy="178" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="160" cy="85" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="160" cy="125" r="7" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+      </svg>`,
+      // Bloco 2: Quadra inteira 40x20 (2x2 + quartetos nas laterais)
+      `<svg viewBox="0 0 360 200" class="w-full h-full max-h-[260px]" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="320" height="160" rx="4" fill="#1E4B85" stroke="#E2E8F0" stroke-width="2.5"/>
+        <line x1="180" y1="20" x2="180" y2="180" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="180" cy="100" r="24" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M20 55 A45 45 0 0 1 20 145" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M340 55 A45 45 0 0 0 340 145" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="26" cy="100" r="7" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="334" cy="100" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="140" cy="65" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="140" cy="135" r="7" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="220" cy="65" r="7" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="220" cy="135" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="140" cy="12" r="6" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="220" cy="12" r="6" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="140" cy="188" r="6" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="220" cy="188" r="6" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="208" cy="130" r="4" fill="#FFFFFF"/>
+      </svg>`,
+      // Bloco 3: Transição 2x1 (28x20m com gols avançados e apoios laterais)
+      `<svg viewBox="0 0 360 200" class="w-full h-full max-h-[260px]" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="320" height="160" rx="4" fill="#1E4B85" stroke="#E2E8F0" stroke-width="2.5"/>
+        <line x1="180" y1="20" x2="180" y2="180" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="180" cy="100" r="24" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="75" y1="20" x2="75" y2="180" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="285" y1="20" x2="285" y2="180" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="65" y="82" width="10" height="36" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <rect x="285" y="82" width="10" height="36" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="180" cy="14" r="6.5" fill="#22C55E" stroke="#000" stroke-width="1.5"/>
+        <circle cx="180" cy="186" r="6.5" fill="#22C55E" stroke="#000" stroke-width="1.5"/>
+        <circle cx="155" cy="100" r="7" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="255" cy="52" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="255" cy="148" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="48" cy="52" r="6" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="48" cy="148" r="6" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+      </svg>`,
+      // Bloco 4: 4x4 Jogo de Corredores 1 (4 corredores tracejados)
+      `<svg viewBox="0 0 360 200" class="w-full h-full max-h-[260px]" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="320" height="160" rx="4" fill="#1E4B85" stroke="#E2E8F0" stroke-width="2.5"/>
+        <line x1="180" y1="20" x2="180" y2="180" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="20" y1="60" x2="340" y2="60" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <line x1="20" y1="100" x2="340" y2="100" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <line x1="20" y1="140" x2="340" y2="140" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <line x1="65" y1="20" x2="65" y2="180" stroke="#22C55E" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <line x1="295" y1="20" x2="295" y2="180" stroke="#22C55E" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <circle cx="130" cy="40" r="7" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="215" cy="40" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="110" cy="80" r="7" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="185" cy="80" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="120" cy="120" r="7" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="195" cy="120" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+        <circle cx="145" cy="160" r="7" fill="#FACC15" stroke="#000" stroke-width="1.5"/>
+        <circle cx="225" cy="160" r="7" fill="#DC2626" stroke="#000" stroke-width="1.5"/>
+      </svg>`
+    ];
+
+    /**
+     * OS 4 BLOCOS COM OS DADOS REAIS DAS AULAS
      */
     const BLOCOS = [
       {
@@ -562,9 +776,17 @@
         titulo: "Trabalhos Técnicos Voltados ao Jogo",
         resumo: "Atividades focadas no gesto técnico contextualizado às exigências reais da partida, como desmarque e finalização com oposição.",
         exemploTitulo: "ATIVIDADE 1 — Finalização com Oposição",
-        exemploParams: "2 jogadores em quadra e 4 no apoio | 1 bloco de 50'' cada | 20x20m | Finalização com oposição",
-        exemploDesc: "1 atacante, 1 defensor e 4 apoios. O atacante busca o desmarque e escolhe de qual apoio receber para finalizar.",
-        img: "images/Bloco1.png"
+        subtitulo: "Técnica - Desmarque + Finalização",
+        jogadores: "2 em quadra + 4 no apoio",
+        duracao: "1 bloco de 50'' cada",
+        espaco: "20x20m",
+        foco: "Finalização c/ oposição",
+        dinamica: "A atividade é realizada com 1 atacante, 1 defensor e 4 jogadores de apoio, responsáveis por realizar os passes. O atacante pode escolher de qual apoio receber a bola para finalizar, enquanto todos os apoios permanecem disponíveis durante a atividade. O objetivo é estimular situações de desmarque e movimentação para criar oportunidades de finalização.",
+        col1Label: "Olhar do Treinador",
+        col1Body: "Observar se o atacante está conseguindo realizar movimentos de desmarque para ter melhores oportunidades de finalizações.",
+        col2Label: "Intervenção do Treinador",
+        col2Body: "Intervir ao perceber que a técnica de finalização não está adequada.",
+        img: "images/Prancheta1.png"
       },
       {
         id: 2,
@@ -572,9 +794,17 @@
         titulo: "Tomada de Decisão",
         resumo: "Cenários que exigem leitura rápida do espaço e escolha inteligente sob pressão, conectando ações individuais ao jogo coletivo.",
         exemploTitulo: "ATIVIDADE 7 — 2x2 + Saída de Pressão 4x4",
-        exemploParams: "2 quartetos | 3 blocos de 5' | 40x20m | Tomada de decisão",
-        exemploDesc: "Ao sinal do treinador, quem tem a posse decide qual meta atacar no 2x2 e, na sequência, a reposição rápida inicia o 4x4.",
-        img: "images/Bloco2.png"
+        subtitulo: "2x2 + reposição rápida do goleiro para 4x4.",
+        jogadores: "2 quartetos",
+        duracao: "3 blocos de 5'",
+        espaco: "40x20m",
+        foco: "Tomada de decisão",
+        dinamica: "A atividade começa com um jogador de cada equipe trocando passes, com apenas uma bola em jogo. Ao sinal do treinador, o jogador que estiver com a posse escolhe qual meta atacar. Para validar o gol, a equipe deverá realizar pelo menos um passe com seu companheiro. Caso aconteça o gol, o goleiro da equipe que sofreu repõe rapidamente outra bola, e os demais jogadores dos quartetos entram na quadra para completar o 4x4. Caso não aconteça o gol, o goleiro da equipe adversária realiza a reposição para sua equipe.",
+        col1Label: "Olhar do Treinador",
+        col1Body: "Perceber como os atletas reagem ao ter que tomar a decisão de que lado atacar.",
+        col2Label: "Intervenção do Treinador",
+        col2Body: "Intervir ao perceber que os atletas estão viciados ao escolher um lado apenas para atacar. Intervir na forma como reorganizam a saída de pressão no 4x4.",
+        img: "images/Prancheta2.png"
       },
       {
         id: 3,
@@ -582,9 +812,17 @@
         titulo: "Transições",
         resumo: "Estímulos dinâmicos e contínuos para acelerar a mudança de comportamento entre ataque e defesa em superioridade ou igualdade.",
         exemploTitulo: "ATIVIDADE 10 — Transição 2x1",
-        exemploParams: "2 equipes de 5 | 3 blocos de 3' | 28x20m | Transições 2x1",
-        exemploDesc: "Jogo contínuo sem pausas com limite de passes para finalizar no 2x1 e imediata recomposição defensiva.",
-        img: "images/Bloco3.png"
+        subtitulo: "Transição Ofensiva e Defensiva",
+        jogadores: "2 equipes de 5",
+        duracao: "3 blocos de 3'",
+        espaco: "28x20m",
+        foco: "Transições 2x1",
+        dinamica: "A atividade é composta por duas equipes e ocorre de forma dinâmica, sem pausas. A bola sempre sairá de um membro da comissão técnica na lateral da quadra, que passa para um dos jogadores iniciando o confronto de 2x1. Os jogadores têm até 3 passes antes de finalizarem; após a finalização, o atleta que finalizou fica para marcar e entram dois atletas da outra equipe, caracterizando novamente o 2x1.",
+        col1Label: "Olhar do Treinador",
+        col1Body: "Observar a abordagem do marcador e sua comunicação com o goleiro. Na parte ofensiva, observar se os atletas estão conseguindo utilizar a vantagem numérica para finalizar.",
+        col2Label: "Intervenção do Treinador",
+        col2Body: "Intervir ao perceber que os atletas não estão conseguindo finalizar com apenas os 3 passes da regra da atividade.",
+        img: "images/Prancheta3.png"
       },
       {
         id: 4,
@@ -592,15 +830,20 @@
         titulo: "Comportamentos Ofensivos e Defensivos",
         resumo: "Jogos estruturados por espaços e regras que potencializam dualidades, jogo de aproximação, tabelas e fechamento de linhas de passe.",
         exemploTitulo: "ATIVIDADE 17 — 4x4 - Jogo de Corredores 1",
-        exemploParams: "10 jogadores | 3 blocos de 6' | 34x20m | Comportamentos - Aproximação",
-        exemploDesc: "Quadra dividida em 4 corredores com passes permitidos apenas para corredores adjacentes, estimulando aproximação e cobertura.",
-        img: "images/Bloco4.png"
+        subtitulo: "Comportamentos Ofensivos e Defensivos",
+        jogadores: "10 jogadores",
+        duracao: "3 blocos de 6'",
+        espaco: "34x20m",
+        foco: "Aproximação",
+        dinamica: "A atividade é realizada em situação de 4x4, com a quadra dividida em quatro corredores (1, 2, 3 e 4). Os jogadores podem se movimentar livremente entre os corredores, respeitando a regra de que os passes só podem ser realizados para atletas posicionados nos corredores adjacentes (ex: corredor 2 só passa para 1 e 3). Durante toda a atividade, deverá haver pelo menos um jogador de cada equipe em cada corredor.",
+        col1Label: "Comportamentos Ofensivos",
+        col1Body: "<ul class='list-disc pl-4 space-y-1'><li>Estimular dualidades.</li><li>Jogo de aproximação.</li><li>Progredir no espaço por meio de tabelas.</li></ul>",
+        col2Label: "Comportamentos Defensivos",
+        col2Body: "<ul class='list-disc pl-4 space-y-1'><li>Saltos defensivos.</li><li>Bloquear tabelas usando os braços.</li><li>Fechar as intenções de passe do portador da bola.</li></ul>",
+        img: "images/Prancheta4.png"
       }
     ];
 
-    /**
-     * MATERIAIS (APENAS VOL 1 E VOL 2 SEM TEMA ESPECIFICADO)
-     */
     const MATERIAIS = [
       {
         badge: "DISPONÍVEL AGORA",
@@ -622,9 +865,6 @@
       }
     ];
 
-    /**
-     * DÚVIDAS FREQUENTES
-     */
     const FAQS = [
       {
         q: "Como recebo o acesso após a compra?",
@@ -666,7 +906,7 @@
           >
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold tracking-widest uppercase ${isActive ? 'text-brand-yellow' : 'text-zinc-400'}">${b.tag}</span>
-              <span class="text-xs ${isActive ? 'text-brand-yellow font-bold' : 'text-zinc-500'}">${isActive ? 'Visualizando ●' : 'Ver imagem →'}</span>
+              <span class="text-xs ${isActive ? 'text-brand-yellow font-bold' : 'text-zinc-500'}">${isActive ? 'Visualizando ●' : 'Ver aula →'}</span>
             </div>
             <h3 class="font-display font-bold text-base sm:text-lg text-white mt-1">${b.titulo}</h3>
             <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">${b.resumo}</p>
@@ -693,34 +933,39 @@
 
     function updateBlockPreview() {
       const b = BLOCOS[activeBlockIndex];
-      document.getElementById("previewBlockTag").textContent = `Exemplo do ${b.tag}`;
-      document.getElementById("previewBlockTitle").textContent = b.titulo;
-      document.getElementById("previewBlockCaption").textContent = `${b.exemploTitulo} — ${b.exemploParams}`;
+      document.getElementById("previewBlockBreadcrumb").textContent = `${b.tag} • ${b.titulo}`;
+      document.getElementById("previewBlockTitle").textContent = b.exemploTitulo;
+      document.getElementById("previewBlockSubtitle").textContent = b.subtitulo;
 
-      const img = document.getElementById("previewBlockImg");
-      const fb = document.getElementById("previewBlockFallback");
+      document.getElementById("pillJogadores").textContent = b.jogadores;
+      document.getElementById("pillDuracao").textContent = b.duracao;
+      document.getElementById("pillEspaco").textContent = b.espaco;
+      document.getElementById("pillFoco").textContent = b.foco;
 
+      document.getElementById("lessonDinamica").textContent = b.dinamica;
+      document.getElementById("col1Label").textContent = b.col1Label;
+      document.getElementById("col1Body").innerHTML = b.col1Body;
+      document.getElementById("col2Label").textContent = b.col2Label;
+      document.getElementById("col2Body").innerHTML = b.col2Body;
+
+      const img = document.getElementById("playerImg");
+      const svgFallback = document.getElementById("playerSvgFallback");
       img.style.display = "block";
-      fb.style.display = "none";
+      svgFallback.style.display = "none";
+      svgFallback.innerHTML = COURT_SVGS[activeBlockIndex];
       img.src = b.img;
-      img.alt = `Exemplo ${b.tag}: ${b.exemploTitulo}`;
-      document.getElementById("zoomImg").src = b.img;
-
-      document.getElementById("fbTag").textContent = `${b.tag} — ${b.titulo}`;
-      document.getElementById("fbTitle").textContent = b.exemploTitulo;
-      document.getElementById("fbParams").textContent = b.exemploParams;
-      document.getElementById("fbDesc").textContent = b.exemploDesc;
-      document.getElementById("fbFilename").textContent = b.img;
+      img.alt = `Prancheta tática ${b.exemploTitulo}`;
     }
 
-    function showBlockFallback() {
-      document.getElementById("previewBlockImg").style.display = "none";
-      document.getElementById("previewBlockFallback").style.display = "flex";
+    function showCourtSvgFallback() {
+      document.getElementById("playerImg").style.display = "none";
+      const svgFallback = document.getElementById("playerSvgFallback");
+      svgFallback.innerHTML = COURT_SVGS[activeBlockIndex];
+      svgFallback.style.display = "flex";
     }
 
-    function openZoomModal() {
-      const fb = document.getElementById("previewBlockFallback");
-      if (fb.style.display === "flex") return;
+    function openZoomImage(src) {
+      document.getElementById("zoomImg").src = src;
       document.getElementById("zoomModal").classList.remove("hidden");
     }
 
